@@ -1,0 +1,770 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sánchez Contreras Abogados | Despacho Legal de Excelencia</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600;700&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --navy: #1a2332;
+            --gold: #c9a961;
+            --cream: #f5f3ef;
+            --light-gray: #e8e6e1;
+            --text-dark: #2d2d2d;
+            --white: #ffffff;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            color: var(--text-dark);
+            line-height: 1.6;
+            overflow-x: hidden;
+            background: var(--cream);
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(26, 35, 50, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            padding: 1.2rem 5%;
+            transition: all 0.3s ease;
+        }
+
+        nav.scrolled {
+            padding: 0.8rem 5%;
+            box-shadow: 0 2px 20px rgba(0,0,0,0.1);
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo-nav {
+            height: 50px;
+            transition: all 0.3s ease;
+        }
+
+        nav.scrolled .logo-nav {
+            height: 40px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2.5rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--cream);
+            text-decoration: none;
+            font-size: 0.95rem;
+            font-weight: 400;
+            letter-spacing: 0.5px;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--gold);
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            background: linear-gradient(135deg, var(--navy) 0%, #2d3e50 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                repeating-linear-gradient(
+                    90deg,
+                    transparent,
+                    transparent 2px,
+                    rgba(201, 169, 97, 0.03) 2px,
+                    rgba(201, 169, 97, 0.03) 4px
+                );
+            animation: slidePattern 20s linear infinite;
+        }
+
+        @keyframes slidePattern {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(40px); }
+        }
+
+        .hero-content {
+            text-align: center;
+            z-index: 2;
+            padding: 2rem;
+            animation: fadeInUp 1.2s ease-out;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero-logo {
+            max-width: 600px;
+            width: 90%;
+            margin-bottom: 2rem;
+            filter: brightness(0) invert(1);
+            animation: fadeIn 1.5s ease-out 0.3s backwards;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .hero h1 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 3.5rem;
+            font-weight: 300;
+            color: var(--cream);
+            margin-bottom: 1.5rem;
+            letter-spacing: 2px;
+            animation: fadeInUp 1.2s ease-out 0.5s backwards;
+        }
+
+        .hero-subtitle {
+            font-size: 1.2rem;
+            color: var(--gold);
+            font-weight: 300;
+            letter-spacing: 3px;
+            margin-bottom: 3rem;
+            animation: fadeInUp 1.2s ease-out 0.7s backwards;
+        }
+
+        .cta-button {
+            display: inline-block;
+            padding: 1rem 3rem;
+            background: var(--gold);
+            color: var(--navy);
+            text-decoration: none;
+            font-weight: 500;
+            letter-spacing: 1px;
+            border-radius: 2px;
+            transition: all 0.3s ease;
+            animation: fadeInUp 1.2s ease-out 0.9s backwards;
+        }
+
+        .cta-button:hover {
+            background: #d4b76e;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(201, 169, 97, 0.3);
+        }
+
+        /* Section Styles */
+        section {
+            padding: 6rem 5%;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .section-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 3rem;
+            font-weight: 400;
+            color: var(--navy);
+            margin-bottom: 1rem;
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 2px;
+            background: var(--gold);
+        }
+
+        .section-subtitle {
+            color: #666;
+            font-size: 1.1rem;
+            font-weight: 300;
+            margin-top: 1.5rem;
+        }
+
+        /* About Section */
+        #nosotros {
+            background: var(--white);
+        }
+
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .about-text {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: #555;
+        }
+
+        .about-text p {
+            margin-bottom: 1.5rem;
+        }
+
+        .about-highlight {
+            background: var(--cream);
+            padding: 2rem;
+            border-left: 4px solid var(--gold);
+            margin-top: 2rem;
+        }
+
+        .about-highlight h3 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.8rem;
+            color: var(--navy);
+            margin-bottom: 1rem;
+        }
+
+        /* Services Grid */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2.5rem;
+            margin-top: 3rem;
+        }
+
+        .service-card {
+            background: var(--white);
+            padding: 2.5rem;
+            border-radius: 2px;
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+            border-top: 3px solid var(--gold);
+        }
+
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(201, 169, 97, 0.1), transparent);
+            transition: left 0.6s ease;
+        }
+
+        .service-card:hover::before {
+            left: 100%;
+        }
+
+        .service-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 40px rgba(0,0,0,0.1);
+        }
+
+        .service-icon {
+            font-size: 2.5rem;
+            color: var(--gold);
+            margin-bottom: 1.5rem;
+        }
+
+        .service-card h3 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.8rem;
+            color: var(--navy);
+            margin-bottom: 1rem;
+        }
+
+        .service-card p {
+            color: #666;
+            line-height: 1.7;
+        }
+
+        /* Values Section */
+        #valores {
+            background: var(--navy);
+            color: var(--cream);
+        }
+
+        #valores .section-title {
+            color: var(--cream);
+        }
+
+        #valores .section-subtitle {
+            color: rgba(245, 243, 239, 0.8);
+        }
+
+        .values-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 3rem;
+            margin-top: 3rem;
+        }
+
+        .value-item {
+            text-align: center;
+            padding: 2rem;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 2px;
+            transition: all 0.3s ease;
+        }
+
+        .value-item:hover {
+            background: rgba(255, 255, 255, 0.08);
+            transform: translateY(-5px);
+        }
+
+        .value-icon {
+            font-size: 3rem;
+            color: var(--gold);
+            margin-bottom: 1.5rem;
+        }
+
+        .value-item h3 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.6rem;
+            margin-bottom: 1rem;
+            color: var(--gold);
+        }
+
+        /* Contact Section */
+        #contacto {
+            background: var(--white);
+        }
+
+        .contact-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            margin-top: 3rem;
+        }
+
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 1.5rem;
+        }
+
+        .contact-icon {
+            font-size: 2rem;
+            color: var(--gold);
+            margin-top: 0.2rem;
+        }
+
+        .contact-details h3 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.5rem;
+            color: var(--navy);
+            margin-bottom: 0.5rem;
+        }
+
+        .contact-details p {
+            color: #666;
+            line-height: 1.8;
+        }
+
+        .contact-form {
+            background: var(--cream);
+            padding: 3rem;
+            border-radius: 2px;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: var(--navy);
+            font-weight: 500;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 1rem;
+            border: 1px solid #ddd;
+            border-radius: 2px;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1rem;
+            transition: border-color 0.3s ease;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--gold);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 150px;
+        }
+
+        .submit-button {
+            width: 100%;
+            padding: 1.2rem;
+            background: var(--navy);
+            color: var(--cream);
+            border: none;
+            border-radius: 2px;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1rem;
+            font-weight: 500;
+            letter-spacing: 1px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .submit-button:hover {
+            background: var(--gold);
+            color: var(--navy);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(201, 169, 97, 0.3);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--navy);
+            color: var(--cream);
+            padding: 3rem 5%;
+            text-align: center;
+        }
+
+        footer p {
+            font-size: 0.95rem;
+            opacity: 0.8;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-links {
+                gap: 1.5rem;
+            }
+
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero-subtitle {
+                font-size: 1rem;
+            }
+
+            .section-title {
+                font-size: 2.2rem;
+            }
+
+            .about-content,
+            .contact-container {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .services-grid,
+            .values-grid {
+                grid-template-columns: 1fr;
+            }
+
+            section {
+                padding: 4rem 5%;
+            }
+        }
+
+        /* Scroll Animations */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav id="navbar">
+        <div class="nav-container">
+            <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 80'%3E%3Ctext x='50%25' y='50%25' dominant-baseline='middle' text-anchor='middle' font-family='serif' font-size='32' fill='%23f5f3ef'%3ESánchez Contreras%3C/text%3E%3Ctext x='50%25' y='75%25' dominant-baseline='middle' text-anchor='middle' font-family='serif' font-size='14' fill='%23c9a961' letter-spacing='2'%3EABOGADOS%3C/text%3E%3C/svg%3E" alt="Sánchez Contreras Abogados" class="logo-nav">
+            <ul class="nav-links">
+                <li><a href="#inicio">Inicio</a></li>
+                <li><a href="#nosotros">Nosotros</a></li>
+                <li><a href="#servicios">Servicios</a></li>
+                <li><a href="#valores">Valores</a></li>
+                <li><a href="#contacto">Contacto</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="inicio" class="hero">
+        <div class="hero-content">
+            <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 120'%3E%3Ctext x='50%25' y='35%25' dominant-baseline='middle' text-anchor='middle' font-family='serif' font-size='48' fill='%23f5f3ef' font-weight='300'%3ESánchez Contreras%3C/text%3E%3Cline x1='10%25' y1='50%25' x2='42%25' y2='50%25' stroke='%23c9a961' stroke-width='1'/%3E%3Ctext x='50%25' y='60%25' dominant-baseline='middle' text-anchor='middle' font-family='serif' font-size='20' fill='%23c9a961' letter-spacing='4'%3EABOGADOS%3C/text%3E%3Cline x1='58%25' y1='50%25' x2='90%25' y2='50%25' stroke='%23c9a961' stroke-width='1'/%3E%3C/svg%3E" alt="Sánchez Contreras Abogados" class="hero-logo">
+            <h1>Excelencia Legal, Confianza Absoluta</h1>
+            <p class="hero-subtitle">MÁS DE 20 AÑOS DE EXPERIENCIA</p>
+            <a href="#contacto" class="cta-button">CONSULTE SU CASO</a>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="nosotros">
+        <div class="section-header fade-in">
+            <h2 class="section-title">Nosotros</h2>
+            <p class="section-subtitle">Profesionalismo y experiencia al servicio de nuestros clientes</p>
+        </div>
+        <div class="about-content">
+            <div class="about-text fade-in">
+                <p>Sánchez Contreras Abogados es un despacho legal fundado con el compromiso inquebrantable de ofrecer servicios jurídicos de la más alta calidad. Nuestra trayectoria está respaldada por más de dos décadas de experiencia defendiendo los intereses de particulares y empresas.</p>
+                
+                <p>Contamos con un equipo multidisciplinario de profesionales altamente capacitados, especializados en diversas ramas del derecho, lo que nos permite ofrecer soluciones integrales y estratégicas adaptadas a las necesidades específicas de cada cliente.</p>
+                
+                <p>Nuestra filosofía se basa en la cercanía con el cliente, la transparencia en cada proceso y el compromiso absoluto con la excelencia legal.</p>
+            </div>
+            <div class="about-highlight fade-in">
+                <h3>Nuestra Misión</h3>
+                <p>Brindar asesoría jurídica de excelencia, defendiendo los derechos e intereses de nuestros clientes con profesionalismo, ética y dedicación. Nos comprometemos a ofrecer soluciones legales innovadoras y efectivas que superen las expectativas.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="servicios">
+        <div class="section-header fade-in">
+            <h2 class="section-title">Nuestros Servicios</h2>
+            <p class="section-subtitle">Áreas de práctica especializadas</p>
+        </div>
+        <div class="services-grid">
+            <div class="service-card fade-in">
+                <div class="service-icon">⚖️</div>
+                <h3>Derecho Civil</h3>
+                <p>Contratos, responsabilidad civil, derecho de familia, sucesiones y propiedad. Asesoramiento integral en todas las áreas del derecho civil.</p>
+            </div>
+            <div class="service-card fade-in">
+                <div class="service-icon">🏛️</div>
+                <h3>Derecho Mercantil</h3>
+                <p>Constitución de sociedades, fusiones y adquisiciones, contratos mercantiles, y asesoría empresarial estratégica.</p>
+            </div>
+            <div class="service-card fade-in">
+                <div class="service-icon">👔</div>
+                <h3>Derecho Laboral</h3>
+                <p>Defensa en conflictos laborales, asesoría en relaciones laborales, despidos, indemnizaciones y negociación colectiva.</p>
+            </div>
+            <div class="service-card fade-in">
+                <div class="service-icon">🏠</div>
+                <h3>Derecho Inmobiliario</h3>
+                <p>Compraventa de inmuebles, arrendamientos, litigios de propiedad horizontal y asesoría en inversiones inmobiliarias.</p>
+            </div>
+            <div class="service-card fade-in">
+                <div class="service-icon">⚠️</div>
+                <h3>Derecho Penal</h3>
+                <p>Defensa penal especializada, representación en todas las fases del proceso penal, y asesoramiento en derecho penal económico.</p>
+            </div>
+            <div class="service-card fade-in">
+                <div class="service-icon">🏦</div>
+                <h3>Derecho Bancario</h3>
+                <p>Reclamaciones bancarias, cláusulas abusivas, productos financieros complejos y defensa del consumidor bancario.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Values Section -->
+    <section id="valores">
+        <div class="section-header fade-in">
+            <h2 class="section-title">Nuestros Valores</h2>
+            <p class="section-subtitle">Los principios que guían nuestro trabajo</p>
+        </div>
+        <div class="values-grid">
+            <div class="value-item fade-in">
+                <div class="value-icon">🎯</div>
+                <h3>Excelencia</h3>
+                <p>Compromiso con la calidad y el profesionalismo en cada caso que asumimos</p>
+            </div>
+            <div class="value-item fade-in">
+                <div class="value-icon">🤝</div>
+                <h3>Confianza</h3>
+                <p>Construimos relaciones duraderas basadas en la transparencia y honestidad</p>
+            </div>
+            <div class="value-item fade-in">
+                <div class="value-icon">⚡</div>
+                <h3>Eficiencia</h3>
+                <p>Soluciones ágiles y efectivas que optimizan tiempo y recursos</p>
+            </div>
+            <div class="value-item fade-in">
+                <div class="value-icon">💡</div>
+                <h3>Innovación</h3>
+                <p>Estrategias jurídicas creativas adaptadas a los nuevos tiempos</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contacto">
+        <div class="section-header fade-in">
+            <h2 class="section-title">Contacto</h2>
+            <p class="section-subtitle">Estamos aquí para ayudarle</p>
+        </div>
+        <div class="contact-container">
+            <div class="contact-info">
+                <div class="contact-item fade-in">
+                    <div class="contact-icon">📍</div>
+                    <div class="contact-details">
+                        <h3>Dirección</h3>
+                        <p>Calle Venezuela 704<br>Guadalajara, México</p>
+                    </div>
+                </div>
+                <div class="contact-item fade-in">
+                    <div class="contact-icon">📞</div>
+                    <div class="contact-details">
+                        <h3>Teléfono</h3>
+                        <p>+52 33 2264 0399</p>
+                    </div>
+                </div>
+                <div class="contact-item fade-in">
+                    <div class="contact-icon">✉️</div>
+                    <div class="contact-details">
+                        <h3>Email</h3>
+                        <p>info@sanchezcontreras.com<br>consultas@sanchezcontreras.com</p>
+                    </div>
+                </div>
+                <div class="contact-item fade-in">
+                    <div class="contact-icon">🕐</div>
+                    <div class="contact-details">
+                        <h3>Horario</h3>
+                        <p>Lunes a Viernes: 9:00 - 18:00<br>Citas previa solicitud</p>
+                    </div>
+                </div>
+            </div>
+            <div class="contact-form fade-in">
+                <h3 style="font-family: 'Cormorant Garamond', serif; font-size: 2rem; color: var(--navy); margin-bottom: 1.5rem;">Consulte su Caso</h3>
+                <div class="form-group">
+                    <label for="nombre">Nombre Completo</label>
+                    <input type="text" id="nombre" name="nombre" required>
+                </div>
+                <div class="form-group">
+                    <label for="email">Correo Electrónico</label>
+                    <input type="email" id="email" name="email" required>
+                </div>
+                <div class="form-group">
+                    <label for="telefono">Teléfono</label>
+                    <input type="tel" id="telefono" name="telefono" required>
+                </div>
+                <div class="form-group">
+                    <label for="mensaje">Mensaje</label>
+                    <textarea id="mensaje" name="mensaje" required></textarea>
+                </div>
+                <button type="button" class="submit-button" onclick="alert('Gracias por su consulta. Nos pondremos en contacto con usted a la brevedad.')">ENVIAR CONSULTA</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2025 Sánchez Contreras Abogados. Todos los derechos reservados.</p>
+        <p style="margin-top: 0.5rem; font-size: 0.85rem;">Excelencia Legal | Confianza Absoluta</p>
+    </footer>
+
+    <script>
+        // Navbar scroll effect
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 100) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Intersection Observer for scroll animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-in').forEach(el => {
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>
